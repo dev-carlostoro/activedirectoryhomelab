@@ -1,143 +1,122 @@
-# active-directory-home-lab
+# Active Directory Home Lab
+
 Active Directory home lab demonstrating Windows Server administration, networking, security, and IT troubleshooting.
 
-Project Overview: This project simulates an enterprise IT environment using Windows Server 2025 and Windows 11 Pro virtual machines. The purpose of this lab is to develop hands-on experience in system administration, network configuration, Active Directory, security, and technical troubleshooting.
+## Project Overview
 
-Technologies Used: Oracle VirtualBox, Windows Server 2025, Windows 11 Pro, IPv4 and TCP/IP, Windows Defender Firewall, Command Prompt, ICMP
+This project simulates an enterprise IT environment using Windows Server 2025 and Windows 11 Pro virtual machines. The purpose of this lab is to develop hands-on experience in system administration, network configuration, Active Directory, security, and technical troubleshooting.
 
-Network Architecture
-Devices : DC01, PC01, PC02 
-
-Operating Systems : Windows Server 2025, Windows 11 Pro
-
-IP Addresses : DNS - 192.168.56.10, Private - 192.168.56.21 & 192.168.56.22
-Network: 192.168.56.0/24
-Subnet Mask: 255.255.255.0
-Internal Network: AD-LAB
-
-Network Type: Isolated Virtual LAN
-
----------Phase 1: Virtual Machine Deployment------------
-
--Created three virtual machines using Oracle VirtualBox.
-
--Installed Windows Server 2025.
-
--Installed Windows 11 Pro on two client workstations.
-
--Configured virtual hardware and operating system settings.
-
---------Phase 2: Network Configuration--------------
-
--Established an isolated internal network.
-
--Assigned static IPv4 addresses.
-
--Configured preferred DNS addresses.
-
--Verified network settings using ipconfig /all.
-
--Configured Windows Firewall inbound ICMPv4 rules.
-
--Successfully tested connectivity between all three virtual machines.
-
-------------Phase 3: Active Directory and DNS Deployment-----------------------
-
--Installed Active Directory Domain Services (AD DS).
-
--Promoted DC01 to a domain controller and created a new Active Directory forest.
-
--Installed and configured Domain Name System (DNS) services.
-
--Configured forward and reverse lookup zones.
-
--Verified DNS records, including A, PTR, and SRV records.
-
--Verified domain controller discovery and DNS resolution using nslookup.
-
--Validated Active Directory and DNS functionality.
-
----------------------Phase 4: Domain Integration and Identity Management--------------------------
-
--Joined Windows 11 Pro workstations to the Active Directory domain.
-
--Created Organizational Units (OUs) for IT, Finance, Human Resources, and Sales departments.
-
--Created and managed domain user accounts and security groups.
-
--Assigned users to appropriate departmental security groups.
-
--Organized user and computer objects within Active Directory.
-
--Verified domain authentication using standard user accounts.
-
--Implemented role-based access control and least-privilege principles.
-
-------------------------Phase 5: Group Policy Administration-------------------------------
-
--Created and configured Group Policy Objects (GPOs).
-
--Linked GPOs to appropriate Organizational Units.
-
--Configured user restrictions and departmental security policies.
-
--Managed user and computer configuration settings.
-
--Refreshed Group Policy settings using gpupdate /force.
-
--Verified applied policies using gpresult /r and HTML reports.
-
--Troubleshot Group Policy application issues using domain test accounts.
-
-----------------------Phase 6: File Sharing and Access Control------------------------------
-
--Configured shared network resources and departmental access permissions.
-
--Managed access through Active Directory security groups.
-
--Configured SMB share permissions and NTFS file system permissions.
-
--Applied least-privilege principles to restrict unauthorized resource access.
-
--Tested resource accessibility using departmental user accounts.
-
--Verified permission enforcement and group-based authorization.
-
---------------------------Phase 7: File Server and Storage Administration---------------------------
--
--Deployed a dedicated Windows Server 2025 file server named FS01.
-
--Configured static IPv4 addressing and DNS settings.
-
--Joined FS01 to the Active Directory domain.
-
--Installed File Server and File Server Resource Manager (FSRM) roles.
-
--Created five centralized network shares for IT, Finance, Human Resources, Sales, and Public resources.
-
--Implemented the AGDLP security model using global and domain local security groups.
-
--Created 10 domain local security groups to manage resource-specific permissions.
-
--Configured SMB and NTFS permissions through security group nesting.
-
--Enabled Access-Based Enumeration (ABE) to restrict unauthorized resource visibility.
-
--Verified network share configurations using PowerShell.
-
--Automated network drive mappings through Group Policy Preferences.
-
--Configured departmental drive mappings using item-level targeting.
-
--Implemented five storage quotas and configured utilization warning thresholds.
-
--Configured file screening policies to restrict unauthorized file types.
-
--Tested file screening and storage quota enforcement.
-
--Generated user-specific storage utilization reports.
-
--Verified storage recovery following the removal of temporary test files.
+## Technologies Used
+
+- Oracle VirtualBox
+- Windows Server 2025
+- Windows 11 Pro
+- Active Directory Domain Services (AD DS)
+- Domain Name System (DNS)
+- Group Policy Management (GPMC)
+- File Server Resource Manager (FSRM)
+- Windows PowerShell
+- Command Prompt
+- Windows Defender Firewall
+- SMB and NTFS Permissions
+- IPv4 and TCP/IP
+- ICMP
+
+## Network Architecture
+
+**Devices:** DC01, FS01, PC01, PC02
+
+**Operating Systems:** Windows Server 2025, Windows 11 Pro
+
+**IP Addresses:**
+
+- DC01 (Domain Controller/DNS): 192.168.56.10
+- FS01 (File Server): 192.168.56.20
+- PC01 (Workstation): 192.168.56.21
+- PC02 (Workstation): 192.168.56.22
+
+**Network:** 192.168.56.0/24
+
+**Subnet Mask:** 255.255.255.0
+
+**Internal Network:** AD-LAB
+
+**Network Type:** Isolated Virtual LAN
+
+## Phase 1: Virtual Machine Deployment
+
+- Created three initial virtual machines using Oracle VirtualBox.
+- Installed Windows Server 2025.
+- Installed Windows 11 Pro on two client workstations.
+- Configured virtual hardware and operating system settings.
+
+## Phase 2: Network Configuration
+
+- Established an isolated internal network.
+- Assigned static IPv4 addresses.
+- Configured preferred DNS addresses.
+- Verified network settings using `ipconfig /all`.
+- Configured Windows Firewall inbound ICMPv4 rules.
+- Successfully tested connectivity between all three initial virtual machines.
+
+## Phase 3: Active Directory and DNS Deployment
+
+- Installed Active Directory Domain Services (AD DS).
+- Promoted DC01 to a domain controller and created a new Active Directory forest.
+- Installed and configured Domain Name System (DNS) services.
+- Configured forward and reverse lookup zones.
+- Verified DNS records, including A, PTR, and SRV records.
+- Verified domain controller discovery and DNS resolution using `nslookup`.
+- Validated Active Directory and DNS functionality.
+
+## Phase 4: Domain Integration and Identity Management
+
+- Joined Windows 11 Pro workstations to the Active Directory domain.
+- Created Organizational Units (OUs) for IT, Finance, Human Resources, and Sales departments.
+- Created and managed domain user accounts and security groups.
+- Assigned users to appropriate departmental security groups.
+- Organized user and computer objects within Active Directory.
+- Verified domain authentication using standard user accounts.
+- Implemented role-based access control and least-privilege principles.
+
+## Phase 5: Group Policy Administration
+
+- Created and configured Group Policy Objects (GPOs).
+- Linked GPOs to appropriate Organizational Units.
+- Configured user restrictions and departmental security policies.
+- Managed user and computer configuration settings.
+- Refreshed Group Policy settings using `gpupdate /force`.
+- Verified applied policies using `gpresult /r` and HTML reports.
+- Troubleshot Group Policy application issues using domain test accounts.
+
+## Phase 6: File Sharing and Access Control
+
+- Configured shared network resources and departmental access permissions.
+- Managed access through Active Directory security groups.
+- Configured SMB share permissions and NTFS file system permissions.
+- Applied least-privilege principles to restrict unauthorized resource access.
+- Tested resource accessibility using departmental user accounts.
+- Verified permission enforcement and group-based authorization.
+
+## Phase 7: File Server and Storage Administration
+
+- Deployed a dedicated Windows Server 2025 file server named FS01.
+- Configured static IPv4 addressing and DNS settings.
+- Joined FS01 to the Active Directory domain.
+- Installed File Server and File Server Resource Manager (FSRM) roles.
+- Created five centralized network shares for IT, Finance, Human Resources, Sales, and Public resources.
+- Implemented the AGDLP security model using global and domain local security groups.
+- Created 10 domain local security groups to manage resource-specific permissions.
+- Configured SMB and NTFS permissions through security group nesting.
+- Enabled Access-Based Enumeration (ABE) to restrict unauthorized resource visibility.
+- Verified network share configurations using PowerShell.
+- Automated network drive mappings through Group Policy Preferences.
+- Configured departmental drive mappings using item-level targeting.
+- Implemented five storage quotas and configured utilization warning thresholds.
+- Configured file screening policies to restrict unauthorized file types.
+- Tested file screening and storage quota enforcement.
+- Generated user-specific storage utilization reports.
+- Verified storage recovery following the removal of temporary test files.
 
 ## Troubleshooting Experience
 
@@ -155,7 +134,7 @@ Network Type: Isolated Virtual LAN
 
 **DNS Resolution Issue**
 
-- I encountered domain resolution errors while configuring network services. I verified the preferred DNS server address, reviewed DNS records, and used nslookup to confirm successful domain resolution.
+- I encountered domain resolution errors while configuring network services. I verified the preferred DNS server address, reviewed DNS records, and used `nslookup` to confirm successful domain resolution.
 
 **Domain Controller Discovery Issue**
 
